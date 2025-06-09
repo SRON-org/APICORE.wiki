@@ -19,6 +19,9 @@
 
 ```json
 {
+    "friendly_name": "",
+    "intro": "",
+    "icon": "",
     "link": "",
     "func": "",
     "APICORE_version": "",
@@ -29,6 +32,9 @@
 
 | 字段名 | 必需 | 数据类型 | 描述 |
 |--------|------|----------|------|
+| `friendly_name` | 是 | 字符串 | API接口名称 |
+| `intro` | 否 | 字符串 | API接口简介 |
+| `icon` | 否 | 字符串 | API接口图标URL |
 | `link` | 是 | 字符串 | API接口链接 |
 | `func` | 是 | 字符串 | HTTP请求方法 (`GET`, `POST`, `PUT`, `DELETE`等) |
 | `APICORE_version` | 是 | 字符串 | 使用的APICORE版本 (当前固定为"1.0") |
@@ -36,6 +42,18 @@
 | `response` | 是 | 对象 | API响应解析配置 |
 
 ## 2. 基本配置字段
+
+### `friendly_name` - API接口名称
+- 用于用户界面显示
+- 示例：`"API_EXAMPLE"`
+
+### `intro` - API接口简介
+- 用于用户界面显示
+- 示例：`"示例 API 配置文件"`
+
+### `icon` - API接口图标URL
+- 用于用户界面显示
+- 示例：`"https://github.com/user-attachments/assets/83078bfd-fb6a-4ffd-90b2-27bf7f611bf9"`
 
 ### `link` - API接口地址
 - 必须包含完整URL，包括协议 (`http://`或`https://`)
@@ -232,6 +250,9 @@
 
 ```json
 {
+    "friendly_name": "API_EXAMPLE", 
+    "intro": "示例 API 配置文件", 
+    "icon": "https://github.com/user-attachments/assets/83078bfd-fb6a-4ffd-90b2-27bf7f611bf9",
     "link": "https://api.example.com/generate",
     "func": "POST",
     "APICORE_version": "1.0",
@@ -308,7 +329,7 @@
         }
       ]
     }
-  }
+}
 ```
 
 ## 验证工具
