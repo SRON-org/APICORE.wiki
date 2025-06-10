@@ -74,6 +74,7 @@
 ```json
 "parameters": [
     {
+        "name": "",
         "type": "",
         "required": true,
         "value": null,
@@ -89,6 +90,7 @@
 
 | 字段 | 必需 | 数据类型 | 描述 |
 |------|------|----------|------|
+| `name` | 是 | 字符串 | 参数关键字 |
 | `type` | 是 | 字符串 | 参数类型 (`integer`, `boolean`, `list`, `string`, `enum`) |
 | `required` | 否 | 布尔值 | 参数是否必需 (缺省值为`true`) |
 | `value` | 是 | 类型相关 | 参数的默认值 |
@@ -102,6 +104,7 @@
 #### `integer`(整数)
 ```json
 {
+    "name": "",
     "type": "integer",
     "required": true,
     "value": 5,
@@ -115,6 +118,7 @@
 #### `boolean`(布尔值)
 ```json
 {
+    "name": "",
     "type": "boolean",
     "required": true,
     "value": false,
@@ -128,6 +132,7 @@
 #### `list`(列表)
 ```json
 {
+    "name": "",
     "type": "list",
     "required": true,
     "value": ["apple", "banana", "orange"],
@@ -141,6 +146,7 @@
 #### `string`(字符串)
 ```json
 {
+    "name": "",
     "type": "string",
     "required": false,
     "value": "SRInternet",
@@ -154,6 +160,7 @@
 #### `enum`(枚举)
 ```json
 {
+    "name": "",
     "type": "enum",
     "required": true,
     "value": ["选项1", "选项2", "选项3"],
@@ -258,6 +265,7 @@
     "APICORE_version": "1.0",
     "parameters": [
       {
+        "name": "",
         "type": "integer",
         "required": true,
         "value": 5,
@@ -267,6 +275,7 @@
         "split_str": null
       }, 
       {
+        "name": "",
         "type": "boolean",
         "required": true,
         "value": false,
@@ -276,6 +285,7 @@
         "split_str": null
       }, 
       {
+        "name": "",
         "type": "list",
         "required": false,
         "value": ["男", "女"],
@@ -285,6 +295,7 @@
         "split_str": "&"
       }, 
       {
+        "name": "",
         "type": "string",
         "value": "hello",
         "required": false,
@@ -294,6 +305,7 @@
         "split_str": null
       }, 
       {
+        "name": "",
         "type": "enum",
         "required": true,
         "value": ["迅雷", "清华镜像", "直接下载"],
