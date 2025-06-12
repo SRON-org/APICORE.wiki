@@ -202,7 +202,7 @@
 | 字段 | 必需 | 数据类型 | 描述 |
 |------|------|----------|------|
 | `content_type` | 是 | 字符串 | 图像类型 (`URL`或`BINARY`) |
-| `path` | 是 | 字符串 | 图像在响应中的路径 (点分隔路径) |
+| `path` | 是 | 字符串 | 图像在响应中的路径，[**请注意书写规范**](https://github.com/SRON-org/APICORE/wiki/Complex-Configuration) |
 | `is_list` | 否 | 布尔值 | 是否是图像列表 (缺省值为`false`) |
 | `is_base64` | 否 | 布尔值 | 二进制是否base64编码 (缺省值为`false`) |
 
