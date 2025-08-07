@@ -16,7 +16,7 @@
 
 ## 1. 配置文件结构概述
 
-配置文件为JSON格式，包含以下主要部分：
+配置文件为JSON格式，文件扩展名为 `.api.json` ，包含以下主要部分：
 
 ```json
 {
@@ -417,4 +417,4 @@ def validate_config(file_path):
         return False
 
 # 使用示例
-validate_config('api_config.json')
+validate_config('api_config.api.json')
