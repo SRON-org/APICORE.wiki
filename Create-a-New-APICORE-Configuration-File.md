@@ -1,4 +1,5 @@
 # 创建 APICORE 规范的API配置文件
+最近更新：2025年08月08日
 
 ## 目录
 1. [配置文件结构概述](#1-配置文件结构概述)
@@ -74,10 +75,12 @@
 ```json
 "parameters": [
     {
+        "enable": true, 
         "name": "",
         "type": "",
         "required": true,
         "value": null,
+        "friendly_value": [],
         "friendly_name": "",
         "min_value": null,
         "max_value": null,
@@ -90,14 +93,53 @@
 
 | 字段 | 必需 | 数据类型 | 描述 |
 |------|------|----------|------|
-| `name` | 是 | 字符串 | 参数关键字 |
+| `enable` | 否 | 布尔值 | 参数是否显示在用户界面上 (缺省值为`true`) |
+| `name` | 当HTTP请求方法不为 GET, HEAD 时 | 字符串 | 参数关键字 |
 | `type` | 是 | 字符串 | 参数类型 (`integer`, `boolean`, `list`, `string`, `enum`) |
 | `required` | 否 | 布尔值 | 参数是否必需 (缺省值为`true`) |
-| `value` | 是 | 类型相关 | 参数的默认值 |
-| `friendly_name` | 是 | 字符串 | 用户界面显示的友好名称 |
+| `friendly_value` | `enum`类型必需 | 列表 | 参数的可选值**在用户界面显示的友好名称** (类型为`enum`时)  |
+| `value` | 是 | 类型相关 | 参数的默认值，参数的可选值 (类型为`enum`时) |
+| `friendly_name` | 是 | 字符串 | 参数**在用户界面显示的友好名称** |
 | `min_value` | `integer`类型必需 | 整数 | 最小值 (仅`integer`类型有效) |
 | `max_value` | `integer`类型必需 | 整数 | 最大值 (仅`integer`类型有效) |
 | `split_str` | `list`类型必需 | 字符串 | 列表分割符 (仅`list`类型有效) |
+
+### **参数特殊规则**
+1. 当 `enable` 为 **false** 时，参数不会显示在用户界面上供用户修改。在请求时，会直接使用 `value` 内的值
+2. `enable` 在 `type` 为 `enum` 时无法生效，因为 `enum` 要求必须在列表中选择一个值，强行指定 `enable` 为 **false** 可能导致意外的错误
+3. 当API的HTTP请求方法是 `GET` 或 `HEAD` 时，参数 `name` 可以缺省，因为当HTTP请求方法为这二者时，会优先将所有参数填充到URL中
+4. 当参数 `name` 缺省时，其值会被直接追加到 `link` 后面。如：
+```json
+    "link": "https://image.pollinations.ai/prompt/",
+    "func": "GET",
+    "APICORE_version": "1.0",
+    "parameters": [
+      {
+        "type": "string",
+        "value": "beautiful_girl",
+        "required": false,
+        "friendly_name": "描述你的图片（英语）",
+        "min_value": null,
+        "max_value": null,
+        "split_str": null
+      },
+      {
+        "name": "nologo",
+        "type": "enum",
+        "required": true,
+        "value": ["true", "false"],
+        "friendly_value": ["不包含", "包含"],
+        "friendly_name": "正版水印",
+        "min_value": null,
+        "max_value": null,
+        "split_str": null
+      }
+    ]
+```
+生成时使用填充后的URL：`https://image.pollinations.ai/prompt/beautiful_girl?nologo=true`
+
+5. `required` 的作用是判断当此参数的用户输入为空时，是否仍要将空值传递给接口
+6. `split_str` 当HTTP请求方法是 `GET` 或 `HEAD` 时，如何在URL中填充每个值并加以区分。如当参数 `tag` 的 `split_str` 为 `|` 时，填充后的URL：`https://api.lolicon.app/setu/v2?tag=girl|cute|smile`
 
 ### 不同参数类型的配置要求
 
@@ -163,7 +205,8 @@
     "name": "",
     "type": "enum",
     "required": true,
-    "value": ["选项1", "选项2", "选项3"],
+    "friendly_value": ["选项1", "选项2", "选项3"],
+    "value": ["1", "2", "3"],
     "friendly_name": "下载来源",
     "min_value": null,
     "max_value": null,
@@ -308,7 +351,8 @@
         "name": "",
         "type": "enum",
         "required": true,
-        "value": ["迅雷", "清华镜像", "直接下载"],
+        "friendly_value": ["迅雷", "清华镜像", "直接下载"],
+        "value": ["xunlei", "tsinghua", "normal"],
         "friendly_name": "下载来源",
         "min_value": null,
         "max_value": null,
