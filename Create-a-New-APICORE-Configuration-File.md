@@ -1,5 +1,8 @@
 # 创建 APICORE 规范的API配置文件
-最近更新：2025年08月08日
+最近更新：2025年10月04日
+
+## 写在前面
+[APICORE 配置文件编辑器 ](https://github.com/SRON-org/APICORE_Editor)现已上线。访问我们的仓库并下载最新的 [Release](https://github.com/SRON-org/APICORE_Editor/releases) 或[运行编辑器源代码](https://github.com/SRON-org/APICORE_Editor/tree/master?tab=readme-ov-file#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)，通过直观的图形化界面编写符合 APICORE 规范的API配置。
 
 ## 目录
 1. [配置文件结构概述](#1-配置文件结构概述)
